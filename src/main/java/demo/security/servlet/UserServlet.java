@@ -11,14 +11,25 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.PrintWriter;
+import java.security.Principal;
 import java.util.List;
 
 @WebServlet("/users")
 public class UserServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String user = request.getParameter("username");
         try {
+            Principal principal = request.getUserPrincipal();
+            if (principal == null) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
+            }
+            String user = principal.getName();
+            String requested = request.getParameter("username");
+            if (requested != null && !requested.equals(user)) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
             DBUtils db = new DBUtils();
             List<String> users = db.findUsers(user);
             response.setContentType("text/html");
