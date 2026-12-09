@@ -4,4 +4,23 @@
 
 <web-app>
     <display-name>Archetype Created Web Application</display-name>
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>users</web-resource-name>
+            <url-pattern>/users</url-pattern>
+            <http-method>GET</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>user</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+    </login-config>
+
+    <security-role>
+        <role-name>user</role-name>
+    </security-role>
 </web-app>
