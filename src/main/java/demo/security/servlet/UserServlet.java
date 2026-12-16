@@ -17,8 +17,17 @@ import java.util.List;
 public class UserServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String user = request.getParameter("username");
+        String user = request.getRemoteUser();
+        String requested = request.getParameter("username");
         try {
+            if (user == null) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
+            }
+            if (requested != null && !requested.equals(user)) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
             DBUtils db = new DBUtils();
             List<String> users = db.findUsers(user);
             response.setContentType("text/html");
