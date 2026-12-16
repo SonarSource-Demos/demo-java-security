@@ -29,9 +29,21 @@ public class Utils {
         }
     }
 
+    private static final File DELETE_BASE_DIR = new File(System.getProperty("java.io.tmpdir"), "demo-files");
+
     public static void deleteFile(String fileName) throws IOException {
-        File file = new File(fileName);
-        FileUtils.forceDelete(file);
+        if (fileName == null || fileName.isEmpty()) {
+            throw new IllegalArgumentException("File name must not be empty");
+        }
+        if (new File(fileName).isAbsolute()) {
+            throw new IllegalArgumentException("Absolute paths are not allowed");
+        }
+        String basePath = DELETE_BASE_DIR.getCanonicalPath();
+        File target = new File(DELETE_BASE_DIR, fileName).getCanonicalFile();
+        if (!target.getPath().startsWith(basePath + File.separator)) {
+            throw new IllegalArgumentException("Path is outside the allowed directory");
+        }
+        FileUtils.forceDelete(target);
     }
 
     public static void executeJs(String input) throws ScriptException {
