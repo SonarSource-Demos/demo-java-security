@@ -4,4 +4,23 @@
 
 <web-app>
     <display-name>Archetype Created Web Application</display-name>
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>protected</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>app-user</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>java-security</realm-name>
+    </login-config>
+
+    <security-role>
+        <role-name>app-user</role-name>
+    </security-role>
 </web-app>
